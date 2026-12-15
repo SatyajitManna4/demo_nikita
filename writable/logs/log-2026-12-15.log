@@ -332,3 +332,13 @@ Stack trace:
 #12 C:\laragon\www\myProject\system\Boot.php(183): CodeIgniter\Boot::runCommand(Object(CodeIgniter\CLI\Console))
 #13 C:\laragon\www\myProject\spark(87): CodeIgniter\Boot::bootSpark(Object(Config\Paths))
 #14 {main}
+CRITICAL - 2026-12-15 10:14:01 --> Error: Class "App\Model\Employee" not found
+[Method: GET, Route: employee]
+in APPPATH\Controllers\EmployeeController.php on line 5.
+ 1 SYSTEMPATH\CodeIgniter.php(976): App\Controllers\EmployeeController->index()
+ 2 SYSTEMPATH\CodeIgniter.php(522): CodeIgniter\CodeIgniter->runController(Object(App\Controllers\EmployeeController))
+ 3 SYSTEMPATH\CodeIgniter.php(365): CodeIgniter\CodeIgniter->handleRequest(null, Object(Config\Cache), false)
+ 4 SYSTEMPATH\Boot.php(434): CodeIgniter\CodeIgniter->run()
+ 5 SYSTEMPATH\Boot.php(73): CodeIgniter\Boot::runCodeIgniter(Object(CodeIgniter\CodeIgniter))
+ 6 FCPATH\index.php(59): CodeIgniter\Boot::bootWeb(Object(Config\Paths))
+ 7 SYSTEMPATH\rewrite.php(44): require_once('C:\\laragon\\www\\demo_nikita\\public\\index.php')

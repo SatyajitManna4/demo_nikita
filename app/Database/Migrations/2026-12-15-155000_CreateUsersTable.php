@@ -1,5 +1,10 @@
 <?php
+
+namespace App\Database\Migrations;
+
 use CodeIgniter\Database\Migration;
+use CodeIgniter\Database\RawSql;
+
 class CreateUsersTable extends Migration{
    public function up(){ 
     $this->forge->addField([
@@ -10,13 +15,12 @@ class CreateUsersTable extends Migration{
         ],
         'name'=>[
             'type'=>'VARCHAR',
-            'null'=>'false',
+            'null'=>false,
             'constraint'=>100
         ],
         'email'=>[
             'type'=>'VARCHAR',
             'null'=>false,
-            'unique'=>true,
             'constraint'=>150
         ],
         'phone'=>[
@@ -36,7 +40,7 @@ class CreateUsersTable extends Migration{
         ],
         'access_level'=>[
             'type'=>'ENUM',
-            'NULL'=>false,
+            'null'=>false,
             'constraint'=>['ADMIN','MANAGER','EMPLOYEE']
         ],
         'status'=>[
@@ -46,7 +50,7 @@ class CreateUsersTable extends Migration{
         ],
         'created_at'=>[
             'type'=>'TIMESTAMP',
-            'default'=>new RawSql('curent_timestamp'),
+            'default'=>new RawSql('CURRENT_TIMESTAMP'),
         ]
 
     ]);
