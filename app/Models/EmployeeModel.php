@@ -1,6 +1,6 @@
-<?php namespace App\Model;
+<?php namespace App\Models;
 use CodeIgniter\Model;
-class Employee extends Model{
+class EmployeeModel extends Model{
 protected $table='employees';
 protected $primaryKey='id';
 protected $allowedFields=[
@@ -9,7 +9,7 @@ protected $allowedFields=[
     'phone',
     'designation',
     'salary',
-    'access__level',
+    'access_level',
     'status',
     'created_at'
 ];

@@ -9,29 +9,51 @@
     <div class="container">
     <div>
         <div >
+            <?php
+            if(session()->getFlashdata('status')){
+                echo "<h4>" .session()->getFlashdata('status')."</h4>";
+            }
+             ?>
             <div >
                 <div class="header">
-                    <h4>Employee Data</h4>
+                    <h4>Employee Data
+                        <a href="<?=base_url('employee-add') ?>">Add Employee</a>
+                    </h4>
                 </div>
                 <div class="body">
-                    <table>
+                    <table border=1>
                         <thead>
                             <tr>
                                 <th>Id</th>
                                 <th>Name</th>
                                 <th>Email</th>
                                 <th>phone</th>
-                                <th>designation</th>
-                                <th>salary</th>
-                                <th>access__level</th>
-                                <th>status</th>
-                                <th>created_at</th>
+                                <th>Designation</th>
+                                <th>Salary</th>
+                                <th>Access_level</th>
+                                <th>Status</th>
+                                <th>Created_at</th>
+                                <th>Action</th>
                             </tr>
-                        </thead>
+                        </thead>                    
                         <tbody>
+                            <?php foreach($employee as $row) : ?>
                             <tr>
-                                
+                                <td><?=  $row['id']?></td>
+                                <td><?=  $row['name']?></td>
+                                <td><?=  $row['email']?></td>
+                                <td><?=  $row['phone']?></td>
+                                <td><?=  $row['designation']?></td>
+                                <td><?=  $row['salary']?></td>
+                                <td><?=  $row['access_level']?></td>
+                                <td><?=  $row['status']?></td>
+                                <td><?=  $row['created_at']?></td>
+                                <td>
+                                    <a href="">EDIT</a>
+                                    <a href="">DELETE</a>
+                                </td>
                             </tr>
+                            <?php endforeach; ?>
                         </tbody>
                     </table>
                 </div>
