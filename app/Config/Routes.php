@@ -6,4 +6,5 @@ use CodeIgniter\Router\RouteCollection;
 $routes->get('/', 'Home::index');
 
 $routes->get('employee','EmployeeController::index');
-$routes->get('insert','EmployeeController::insertData');
+$routes->get('employee-add','EmployeeController::create');
+$routes->post('employee_store','EmployeeController::store');
