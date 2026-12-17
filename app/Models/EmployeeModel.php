@@ -17,8 +17,3 @@ protected $allowedFields=[
 ?>
 
 
-<!-- 
-Model. Talks to the database.
-In CodeIgniter 4, a Model is a PHP class that manages your database table and data logic.
-It acts as the bridge between your Controller and your database, keeping all your SQL queries,
- data validation, and CRUD (Create, Read, Update, Delete) operations organized in one place. -->

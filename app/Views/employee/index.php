@@ -49,8 +49,12 @@
                                 <td><?=  $row['status']?></td>
                                 <td><?=  $row['created_at']?></td>
                                 <td>
-                                    <a href="">EDIT</a>
-                                    <a href="">DELETE</a>
+                                    <a href="<?= base_url('employee/edit/'.$row['id']) ?>">EDIT</a>
+
+                                    <form action="<?= base_url('employee/delete/'.$row['id']) ?>" method="POST" >
+                                        <input type="hidden" name="_method" value="DELETE"/>
+                                        <button type="submit">DELETE</button>
+                                    </form>
                                 </td>
                             </tr>
                             <?php endforeach; ?>

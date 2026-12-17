@@ -7,20 +7,10 @@ class EmployeeController extends BaseController{
                 return view('employee/index',$data); 
             }
 
-            public function create(){
-                // $employee=new EmployeeModel();
-                // $data=[
-                //     "name"=>"Nipun Pandit",
-                //     "email"=>"np241@gmail.com",
-                //     "phone"=>"8284419234",
-                //     "designation"=>"Full Stack Developer",
-                //     "salary"=>9000.0,
-                //     "access_level"=>"Employee",
-                //     "status"=>"active",
-                // ];
-                // $employee->insert($data);
+            public function create(){             
                 return view('employee/create');
             }
+
             public function store(){
                 $employee=new EmployeeModel();
                 $data=[
@@ -32,11 +22,36 @@ class EmployeeController extends BaseController{
                     'access_level'=>$this->request->getPost('role'),
                     'status'=>$this->request->getPost('status'),  
                 ];
-                $employee->save($data);
-                echo "insert data";
-                // return redirect()->to(base_url('employee'))->with('status','Employee Added Successfully');
+                $employee->save($data);                
+                return redirect()->to(base_url('employee'))->with('status','Employee Added Successfully');
             }
+
+            public function edit($id){  
+             $employee=new EmployeeModel(); 
+             $data['employee']=$employee->find($id);
+             return view('employee/edit',$data);
+            }
+
+            public function update($id){ 
+                $employee=new EmployeeModel(); 
+                $employee->find($id);
+                  $data=[
+                    'name'=>$this->request->getPost('name'),
+                    'email'=>$this->request->getPost('email'),
+                    'phone'=>$this->request->getPost('phone'),
+                    'designation'=>$this->request->getPost('designation'),
+                    'salary'=>$this->request->getPost('salary'),
+                    'access_level'=>$this->request->getPost('role'),
+                    'status'=>$this->request->getPost('status'),  
+                ];
+                $employee->update($id,$data);  
+                return redirect()->to(base_url('employee'))->with('status','Employee Updated Successfully');           
+            }
+
+            public function delete($id){
+                $employee=new EmployeeModel(); 
+                $employee->delete($id);
+                return redirect()->to(base_url('employee'))->with('status','Employee Deleted Successfully');
+            } 
 }
 ?>
-<!-- here we create obj of Employee ,models contain non-static methods like findAll(), save(), or where()
-$data['employee']=$employee->findAll();   here $data['employee'] employee is the key(by own)-->

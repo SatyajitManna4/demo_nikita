@@ -23,7 +23,7 @@
                                     <table>  
                                         <tr>                    
                                     <td><label for="name">Name : </label></td>
-                                    <td><input type="text" name="name" id="name" placeholder="Enter Name">
+                                    <td><input type="text" name="name" id="name" placeholder="Enter Name" required >
                                     </tr> 
 
                                     <tr>

@@ -63,6 +63,4 @@ public function down(){
 }
 
 }
-//$this- it is database Object
-//forge gives methods from which we can perform database Operations.
-//we use down() bcz we can rollback if there will be mistake. 
+ 
