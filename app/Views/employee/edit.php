@@ -6,11 +6,66 @@
     <title>Document</title>
 </head>
 <body>
+    <style>
+        body {
+            font-family:sans-serif;
+            background-color: #f4f6f9;
+            padding: 30px;
+        }
+        .container {
+            max-width: 500px;
+            margin: auto;
+            background: #ffffff;
+            padding: 20px;
+            border-radius: 6px;
+        }
+        .header h4 {
+            margin-top: 0;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            border-bottom: 1px solid #ddd;
+            padding-bottom: 10px;
+        }
+        .header a {
+            text-decoration: none;
+            background: #dc3545;
+            color: white;
+            padding: 5px 12px;
+            border-radius: 4px;
+            font-size: 14px;
+        }
+        table {
+            width: 100%;
+        }
+        td {
+            padding: 8px 4px;
+        }
+        input[type="text"],
+        input[type="email"],
+        input[type="number"],
+        select {
+            width: 100%;
+            padding: 8px;
+            box-sizing: border-box;
+            border: 1px solid #ccc;
+            border-radius: 4px;
+        }
+        button {
+            background: #007bff;
+            color: white;
+            border: none;
+            padding: 10px 15px;
+            border-radius: 4px;
+            cursor: pointer;
+            margin-top: 10px;
+        }
+        button:hover {
+            background: #0056b3;
+        }
+    </style>
     <div class="container">
-    <div>
-        <div >
-            <div >
-                <div class="header">
+    <div class="header">
                     <h4>Edit Employee
                         <a href="<?=base_url('employee') ?>">Back</a>
                     </h4>
@@ -27,6 +82,7 @@
                                     <td><input type="text" name="name" id="name" value="<?= $employee['name'] ?>" placeholder="Enter Name">
                                     </tr> 
 
+                                            
                                     <tr>
                                     <td><label for="email">Email : </label></td>
                                     <td><input type="email" name="email" id="email" value="<?= $employee['email'] ?>" placeholder="Enter Email"></td>
@@ -77,8 +133,7 @@
                     </div>
             </div>
             </div>
-        </div>
-    </div>
-</div>
 </body>
 </html>
+
+

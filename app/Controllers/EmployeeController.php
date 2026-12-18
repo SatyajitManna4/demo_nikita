@@ -1,57 +1,97 @@
-<?php namespace App\Controllers;
+<?php
+
+namespace App\Controllers;
+
 use App\Models\EmployeeModel;
-class EmployeeController extends BaseController{
-            public function index(){
-                $employee=new EmployeeModel();
-                $data['employee']=$employee->findAll();
-                return view('employee/index',$data); 
-            }
 
-            public function create(){             
-                return view('employee/create');
-            }
+class EmployeeController extends BaseController
+{
+    public function index()
+    {
+        $employee = new EmployeeModel();
+        $data['employee'] = $employee->orderBy('id', 'DESC')->findAll();
+        return view('employee/index', $data);
+    }
 
-            public function store(){
-                $employee=new EmployeeModel();
-                $data=[
-                    'name'=>$this->request->getPost('name'),
-                    'email'=>$this->request->getPost('email'),
-                    'phone'=>$this->request->getPost('phone'),
-                    'designation'=>$this->request->getPost('designation'),
-                    'salary'=>$this->request->getPost('salary'),
-                    'access_level'=>$this->request->getPost('role'),
-                    'status'=>$this->request->getPost('status'),  
-                ];
-                $employee->save($data);                
-                return redirect()->to(base_url('employee'))->with('status','Employee Added Successfully');
-            }
+    public function create()
+    {
+        return view('employee/create');
+    }
 
-            public function edit($id){  
-             $employee=new EmployeeModel(); 
-             $data['employee']=$employee->find($id);
-             return view('employee/edit',$data);
-            }
+    public function store()
+    {
+        $rules = [
+            'name'        => 'required',
+            'email'       => 'required|valid_email|is_unique[employees.email]',
+            'phone'       => 'required',
+            'designation' => 'required',
+            'salary'      => 'required|numeric',
+            'role'        => 'required',
+            'status'      => 'required',
+        ];
 
-            public function update($id){ 
-                $employee=new EmployeeModel(); 
-                $employee->find($id);
-                  $data=[
-                    'name'=>$this->request->getPost('name'),
-                    'email'=>$this->request->getPost('email'),
-                    'phone'=>$this->request->getPost('phone'),
-                    'designation'=>$this->request->getPost('designation'),
-                    'salary'=>$this->request->getPost('salary'),
-                    'access_level'=>$this->request->getPost('role'),
-                    'status'=>$this->request->getPost('status'),  
-                ];
-                $employee->update($id,$data);  
-                return redirect()->to(base_url('employee'))->with('status','Employee Updated Successfully');           
-            }
+        if (! $this->validate($rules)) {
+            return redirect()->back()->withInput()->with('errors', $this->validator->getErrors());
+        }
 
-            public function delete($id){
-                $employee=new EmployeeModel(); 
-                $employee->delete($id);
-                return redirect()->to(base_url('employee'))->with('status','Employee Deleted Successfully');
-            } 
+        $employee = new EmployeeModel();
+        $data = [
+            'name'         => $this->request->getPost('name'),
+            'email'        => $this->request->getPost('email'),
+            'phone'        => $this->request->getPost('phone'),
+            'designation'  => $this->request->getPost('designation'),
+            'salary'       => $this->request->getPost('salary'),
+            'access_level' => $this->request->getPost('role'),
+            'status'       => $this->request->getPost('status'),
+        ];
+
+        $employee->save($data);
+        return redirect()->to(base_url('employee'))->with('status', 'Employee Added Successfully');
+    }
+
+    public function edit($id)
+    {
+        $employee = new EmployeeModel();
+        $data['employee'] = $employee->find($id);
+        return view('employee/edit', $data);
+    }
+
+    public function update($id)
+    {
+        $rules = [
+            'name'        => 'required',
+            'email'       => "required|valid_email|is_unique[employees.email,id,{$id}]",
+            'phone'       => 'required',
+            'designation' => 'required',
+            'salary'      => 'required|numeric',
+            'role'        => 'required',
+            'status'      => 'required',
+        ];
+
+        if (! $this->validate($rules)) {
+            return redirect()->back()->withInput()->with('errors', $this->validator->getErrors());
+        }
+
+        $employee = new EmployeeModel();
+        $data = [
+            'name'         => $this->request->getPost('name'),
+            'email'        => $this->request->getPost('email'),
+            'phone'        => $this->request->getPost('phone'),
+            'designation'  => $this->request->getPost('designation'),
+            'salary'       => $this->request->getPost('salary'),
+            'access_level' => $this->request->getPost('role'),
+            'status'       => $this->request->getPost('status'),
+        ];
+
+        $employee->update($id, $data);
+        return redirect()->to(base_url('employee'))->with('status', 'Employee Updated Successfully');
+    }
+
+    public function delete($id)
+    {
+        $employee = new EmployeeModel();
+        $employee->delete($id);
+        return redirect()->to(base_url('employee'))->with('status', 'Employee Deleted Successfully');
+    }
 }
-?>
+
